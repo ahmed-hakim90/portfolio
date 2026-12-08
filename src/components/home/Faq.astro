@@ -1,5 +1,8 @@
 ---
-import { faq } from "@/data/profile";
+import { home, type Lang } from "@/data/home";
+
+const { lang } = Astro.props as { lang: Lang };
+const faq = home[lang].faq;
 ---
 
 <div class="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-white/[0.02]">

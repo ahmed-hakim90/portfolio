@@ -34,3 +34,9 @@ Keep every stage reviewable and reversible. This foundation does not authorize b
 ## Decision (Dec 2026): home page speaks to clients first
 
 The home page is written for a business owner deciding whether to hire Ahmed: value headline and WhatsApp CTA, services, client stories (problem / what I built / result, from `story` in `projects.ts`), process, FAQ, contact, and a sticky mobile CTA. The career map, live GitHub, impact, and stack map moved to `/work` for hiring teams. Stories never include numbers or testimonials that Ahmed has not confirmed.
+
+## Decision (Dec 2026): bilingual home, lead form, site-wide motion
+
+- `/` (English) and `/ar/` (Arabic, Gulf-friendly tone, RTL) render the same `HomePage.astro` from `src/data/home.ts`. Career, projects, and case-study pages stay English for now.
+- The contact form collects name, phone or email, company, need, and message, then opens WhatsApp (`wa.me?text=`) or a mailto draft with the message prefilled. Nothing is posted to a server.
+- Motion: `[data-reveal]` fades sections and cards in on scroll, the hero animates in, and cards lift on hover. All of it is off under `prefers-reduced-motion`, and content stays visible without JS.

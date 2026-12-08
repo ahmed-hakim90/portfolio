@@ -12,8 +12,8 @@ Astro static site with React islands and Tailwind. Content is authored in `src/d
 
 | ID | Name | Category |
 |----|------|----------|
-| MOD / 01 | Home | Positioning, career heat, GitHub pulse, shipped notes, stack, featured projects, contact |
-| MOD / 02 | Career | Role timeline, heatmap, education |
+| MOD / 01 | Home (`/`, `/ar/`) | Client pitch, services, client stories, process, FAQ, lead form (WhatsApp / email) |
+| MOD / 02 | Career | Heatmap, live GitHub, shipped notes, stack map, role timeline, education |
 | MOD / 03 | Projects | Domain-filtered board, earlier work, and a written case study when one exists |
 | MOD / 04 | Contact surfaces | Email, WhatsApp, GitHub, LinkedIn, X |
 
