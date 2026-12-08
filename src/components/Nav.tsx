@@ -4,8 +4,8 @@ import { profile } from "@/data/profile";
 
 const pages = [
   { href: "/", label: "Home" },
+  { href: "/projects", label: "Work" },
   { href: "/work", label: "Career" },
-  { href: "/projects", label: "Projects" },
 ];
 
 export default function Nav({ path }: { path: string }) {
@@ -45,6 +45,12 @@ export default function Nav({ path }: { path: string }) {
           );
         })}
         <CommandPalette />
+        <a
+          href="/#contact"
+          className="ml-1 inline-flex min-h-[32px] items-center rounded-md bg-amber-400 px-3 text-[11px] font-semibold text-black transition-colors duration-150 hover:bg-amber-300 max-sm:hidden"
+        >
+          Start a project
+        </a>
       </nav>
     </header>
   );

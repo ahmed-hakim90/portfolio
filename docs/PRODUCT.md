@@ -30,3 +30,7 @@ Repository inspection identifies **Next.js/React** and a **content/marketing pro
 Foundation → Shared primitives → Shared patterns → Representative screens → Remaining screens → Responsive/RTL QA → Regression review
 
 Keep every stage reviewable and reversible. This foundation does not authorize business-logic changes or mass redesign.
+
+## Decision (Dec 2026): home page speaks to clients first
+
+The home page is written for a business owner deciding whether to hire Ahmed: value headline and WhatsApp CTA, services, client stories (problem / what I built / result, from `story` in `projects.ts`), process, FAQ, contact, and a sticky mobile CTA. The career map, live GitHub, impact, and stack map moved to `/work` for hiring teams. Stories never include numbers or testimonials that Ahmed has not confirmed.
