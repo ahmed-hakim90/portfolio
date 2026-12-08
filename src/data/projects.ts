@@ -16,6 +16,10 @@ export type Project = {
   caseStudy?: boolean;
   stack: string[];
   metrics?: { label: string; value: string }[];
+  /** Client-facing summary: the problem, what was built, and what changed. No invented numbers. */
+  story?: { problem: string; solution: string; result: string };
+  /** Screenshot shown on the home page case card. */
+  cover?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -26,6 +30,12 @@ export const projects: Project[] = [
     description:
       "Saudi valet platform for zones, tickets, and guest pickup. QR and NFC intake, signed vehicle photos, and payment, wallet, and Odoo paths that stay gated until each provider is activated.",
     featured: true,
+    cover: { src: "/work/masar-valet/staff-desktop.jpg", alt: "Masar Valet staff workspace with a ticket ready for pickup" },
+    story: {
+      problem: "Valet teams tracked cars, spots, and payments across paper and chats, so the handoff and the amount due drifted apart.",
+      solution: "One ticket that the guest, the valet, and the back office all follow: QR/NFC intake, zones and spots, signed car photos, and guarded payments.",
+      result: "Operators see every car, its spot, and its state in one screen, and a payment can't be booked twice.",
+    },
     domains: ["ops"],
     role: "Product engineering",
     link: "https://masarvalet.com/",
@@ -40,6 +50,12 @@ export const projects: Project[] = [
     description:
       "Egyptian WooCommerce store for cameras, lenses, and creator gear. Mount-based lens categories, tighter product cards, a mobile shell, and a checkout that keeps the phone field full width.",
     featured: true,
+    cover: { src: "/work/shams-stores/lens-category.jpg", alt: "Shams Stores lens category organized by camera mount" },
+    story: {
+      problem: "A camera and lens catalog is hard to shop: buyers need to know what fits their camera before they buy.",
+      solution: "Lens categories by mount, tighter product cards, a mobile shell, and a checkout where the phone number is easy to type and read.",
+      result: "Shoppers reach the right lens faster and finish checkout on a phone without fighting the form.",
+    },
     domains: ["commerce"],
     company: "Sokany",
     role: "E-commerce development",
@@ -55,6 +71,12 @@ export const projects: Project[] = [
     description:
       "Egyptian WooCommerce store for Sokany kitchen, personal-care, and home appliances. Category shortcuts, tighter product cards, checkout styling, SEO pages, and mobile overflow fixes on the live theme.",
     featured: true,
+    cover: { src: "/work/haret-el-saada/hero.webp", alt: "Haret El Saada storefront with Sokany appliance offers" },
+    story: {
+      problem: "A live appliance store with a long catalog felt crowded, and parts of it overflowed on phones.",
+      solution: "Category shortcuts, compact product cards, checkout styling, SEO pages, and mobile overflow fixes on the running theme.",
+      result: "A cleaner shop that's easier to browse on mobile, improved in place without rebuilding the store.",
+    },
     domains: ["commerce"],
     role: "E-commerce development",
     link: "https://haretalsaada.com/",
@@ -69,6 +91,11 @@ export const projects: Project[] = [
     description:
       "Multi-location point of sale for cafés, restaurants, and retail: sales, shifts, inventory, purchasing, recipes, loyalty, accounting, reports, online orders, and tenant administration.",
     featured: true,
+    story: {
+      problem: "Caf\u00e9s, restaurants, and shops run sales, stock, and shifts in separate tools, so owners never see the full picture.",
+      solution: "An Arabic-first POS and light ERP: sales, shifts, inventory, purchasing, recipes, loyalty, accounting, and reports across branches.",
+      result: "One system from the cashier to the owner's report, ready for multiple locations.",
+    },
     domains: ["ops", "commerce"],
     role: "Frontend & Product Engineer",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
@@ -80,6 +107,11 @@ export const projects: Project[] = [
     description:
       "Operations workspace for Sokany commerce: order confirmation, warehouse handoff, shipments, returns, roles, and analytics. It sits across WooCommerce, Bosta, WhatsApp, and Firebase.",
     featured: true,
+    story: {
+      problem: "Online orders bounced between WooCommerce, WhatsApp, the warehouse, and the shipping company, and returns got lost.",
+      solution: "An order desk for confirmation, warehouse handoff, Bosta shipments, returns, roles, and analytics.",
+      result: "The team works every order from one queue instead of chasing it across apps.",
+    },
     domains: ["ops", "commerce"],
     company: "Sokany",
     role: "Frontend Engineer",
@@ -93,6 +125,11 @@ export const projects: Project[] = [
     description:
       "Production storefront for Sokany Elmaghraby. Next.js and the WooCommerce REST API, so the catalog stays in WooCommerce while the shop itself is a faster mobile-first experience.",
     featured: true,
+    story: {
+      problem: "The brand's WooCommerce shop was slow and not built for Arabic mobile shoppers.",
+      solution: "A headless Next.js storefront on the WooCommerce API, RTL and mobile-first, while the catalog stays where the team already manages it.",
+      result: "A faster storefront with no change to how the team runs products and orders.",
+    },
     domains: ["commerce"],
     company: "Sokany",
     role: "Frontend Engineer",
@@ -106,6 +143,11 @@ export const projects: Project[] = [
     description:
       "Mobile-first Arabic system for production teams: lines, daily reports, dynamic permissions, cost and KPI dashboards, HR workflows, and approvals.",
     featured: true,
+    story: {
+      problem: "Factory lines reported output and costs on paper, so managers saw problems days late.",
+      solution: "A mobile-first Arabic system for production lines, daily reports, permissions, cost and KPI dashboards, HR, and approvals.",
+      result: "Supervisors report from the floor, and managers read cost and output on a dashboard.",
+    },
     domains: ["industrial", "ops"],
     role: "Frontend & Product Engineer",
     link: "https://production-line.vercel.app/",
@@ -286,4 +328,6 @@ export const projects: Project[] = [
 ];
 
 export const featured = projects.filter((p) => p.featured);
+/** Projects told as client stories on the home page, in display order. */
+export const spotlight = projects.filter((p) => p.story);
 export const tools = projects.filter((p) => !p.featured);

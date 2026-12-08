@@ -3,6 +3,9 @@ import Layout from "@/layouts/Layout.astro";
 import Timeline from "@/components/Timeline.tsx";
 import CareerHeatmap from "@/components/CareerHeatmap.tsx";
 import Section from "@/components/Section.astro";
+import LivePulse from "@/components/LivePulse.tsx";
+import Impact from "@/components/Impact.tsx";
+import StackMap from "@/components/StackMap.tsx";
 import { education, roles } from "@/data/career";
 import { totalActiveMonths } from "@/lib/careerMap";
 
@@ -23,6 +26,18 @@ const months = totalActiveMonths();
 
   <Section id="map" title="The same career, as heat" note="Click a month to see what was in flight.">
     <CareerHeatmap client:visible />
+  </Section>
+
+  <Section id="live" title="Live from GitHub" note="Fetched in your browser, not baked at build time.">
+    <LivePulse client:visible />
+  </Section>
+
+  <Section id="impact" title="What shipped" note="Dated releases. Each one opens the role it belongs to.">
+    <Impact client:visible />
+  </Section>
+
+  <Section id="stack" title="Domains & stack" note="Pick a domain to narrow the stack, or a technology to see where it was used.">
+    <StackMap client:visible />
   </Section>
 
   <Section id="roles" title="Role by role">

@@ -1,0 +1,22 @@
+---
+import { home, type Lang } from "@/data/home";
+
+const { lang } = Astro.props as { lang: Lang };
+const faq = home[lang].faq;
+---
+
+<div class="divide-y divide-white/[0.06] rounded-xl border border-white/[0.07] bg-white/[0.02]">
+  {
+    faq.map((f) => (
+      <details class="group px-4 [&_summary::-webkit-details-marker]:hidden">
+        <summary class="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 text-sm text-white/80 hover:text-white">
+          {f.q}
+          <span class="text-amber-300/70 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+            +
+          </span>
+        </summary>
+        <p class="pb-4 text-[13px] leading-relaxed text-white/55">{f.a}</p>
+      </details>
+    ))
+  }
+</div>

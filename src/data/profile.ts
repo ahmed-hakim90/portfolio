@@ -2,12 +2,13 @@ export const profile = {
   name: "Ahmed Abdulhakim",
   handle: "",
   github: "ahmed-hakim90",
-  title: "Frontend Engineer",
+  title: "Product Engineer",
   tagline:
     "I build operational products — commerce, SaaS, POS, ERP, and the workflows teams rely on every day.",
   location: "Cairo, Egypt",
   openTo: "Remote · selected products",
   email: "ahmedabdulhakim90@gmail.com",
+  phone: "+20 106 900 5019",
   site: "portfolio-hakim90.vercel.app",
   summary: [
     "Cairo-based Frontend Engineer. I build complete operational products rather than isolated screens: commerce platforms, SaaS tools, point of sale, ERP, and internal workflows.",
@@ -44,3 +45,4 @@ export const domains = [
 ] as const;
 
 export type DomainId = (typeof domains)[number]["id"];
+

@@ -18,9 +18,12 @@ function buildItems(toast: (m: string) => void): Item[] {
     { id: "p-home", group: "Pages", label: "Home", hint: "/", href: "/" },
     { id: "p-work", group: "Pages", label: "Career", hint: "/work", href: "/work" },
     { id: "p-proj", group: "Pages", label: "Projects", hint: "/projects", href: "/projects" },
-    { id: "s-map", group: "On this page", label: "Career map", href: "/#map" },
-    { id: "s-live", group: "On this page", label: "Live from GitHub", href: "/#live" },
-    { id: "s-stack", group: "On this page", label: "Domains & stack", href: "/#stack" },
+    { id: "p-ar", group: "Pages", label: "العربية", hint: "/ar", href: "/ar/" },
+    { id: "s-services", group: "On this page", label: "What I can build for you", href: "/#services" },
+    { id: "s-cases", group: "On this page", label: "Client work", href: "/#cases" },
+    { id: "s-map", group: "On this page", label: "Career map", href: "/work#map" },
+    { id: "s-live", group: "On this page", label: "Live from GitHub", href: "/work#live" },
+    { id: "s-stack", group: "On this page", label: "Domains & stack", href: "/work#stack" },
     { id: "s-contact", group: "On this page", label: "Get in touch", href: "/#contact" },
     ...roles.map((r) => ({
       id: `r-${r.id}`,
@@ -172,7 +175,7 @@ export default function CommandPalette() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-md border border-amber-400/30 bg-[#141210] px-3 py-1.5 text-[11px] text-amber-200 shadow-lg"
+          className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 [direction:ltr] rounded-md border border-amber-400/30 bg-[#141210] px-3 py-1.5 text-[11px] text-amber-200 shadow-lg"
         >
           {toastMsg}
         </div>
@@ -218,7 +221,7 @@ export default function CommandPalette() {
                       data-active={i === active}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => choose(item)}
-                      className={`flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-left text-[12px] ${
+                      className={`flex w-full items-baseline gap-2 rounded-md px-2.5 py-1.5 text-start text-[12px] ${
                         i === active ? "bg-amber-400/10 text-amber-100" : "text-white/70"
                       }`}
                     >
@@ -227,7 +230,7 @@ export default function CommandPalette() {
                         <span className="min-w-0 truncate text-[10px] text-white/30">{item.hint}</span>
                       )}
                       {item.external && (
-                        <span className="ml-auto shrink-0 text-[9px] text-white/20">↗</span>
+                        <span className="ms-auto shrink-0 text-[9px] text-white/20">↗</span>
                       )}
                     </button>
                   </div>

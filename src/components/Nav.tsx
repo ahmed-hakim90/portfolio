@@ -1,18 +1,25 @@
 import { useState } from "react";
 import CommandPalette from "./CommandPalette";
 import { profile } from "@/data/profile";
+import type { Lang } from "@/data/home";
 
-const pages = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Career" },
-  { href: "/projects", label: "Projects" },
-];
+const labels = {
+  en: { home: "Home", work: "Work", career: "Career", cta: "Start a project", title: "Product Engineer", switchTo: "عربي", switchHref: "/ar/", switchLang: "ar" },
+  ar: { home: "الرئيسية", work: "الأعمال", career: "المسيرة", cta: "ابدأ مشروعك", title: "مطوّر منتجات وأنظمة", switchTo: "EN", switchHref: "/", switchLang: "en" },
+} as const;
 
-export default function Nav({ path }: { path: string }) {
+export default function Nav({ path, lang = "en" }: { path: string; lang?: Lang }) {
+  const t = labels[lang];
+  const homeHref = lang === "ar" ? "/ar" : "/";
+  const pages = [
+    { href: homeHref, label: t.home },
+    { href: "/projects", label: t.work },
+    { href: "/work", label: t.career },
+  ];
   const here = path.replace(/\/$/, "") || "/";
   return (
     <header className="flex flex-wrap items-center gap-3 border-b border-white/[0.07] pb-4">
-      <a href="/" className="group flex items-center gap-2.5">
+      <a href={lang === "ar" ? "/ar/" : "/"} className="group flex items-center gap-2.5">
         <Avatar />
         <span className="leading-tight">
           <span className="block text-sm font-semibold text-white/90">
@@ -24,11 +31,11 @@ export default function Nav({ path }: { path: string }) {
               </span>
             ) : null}
           </span>
-          <span className="block text-[11px] text-white/40">{profile.title}</span>
+          <span className="block text-[11px] text-white/40">{t.title}</span>
         </span>
       </a>
 
-      <nav className="ml-auto flex items-center gap-1" aria-label="Primary">
+      <nav className="ms-auto flex items-center gap-1" aria-label="Primary">
         {pages.map((p) => {
           const active = here === p.href || (p.href !== "/" && here.startsWith(`${p.href}/`));
           return (
@@ -44,7 +51,21 @@ export default function Nav({ path }: { path: string }) {
             </a>
           );
         })}
+        <a
+          href={t.switchHref}
+          hrefLang={t.switchLang}
+          lang={t.switchLang}
+          className="rounded-md px-2 py-1 text-[11px] font-medium text-white/55 transition-colors duration-150 hover:bg-white/5 hover:text-white/90"
+        >
+          {t.switchTo}
+        </a>
         <CommandPalette />
+        <a
+          href={`${lang === "ar" ? "/ar/" : "/"}#contact`}
+          className="ms-1 inline-flex min-h-[32px] items-center rounded-md bg-amber-400 px-3 text-[11px] font-semibold text-black transition-colors duration-150 hover:bg-amber-300 max-sm:hidden"
+        >
+          {t.cta}
+        </a>
       </nav>
     </header>
   );
