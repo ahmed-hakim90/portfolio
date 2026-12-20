@@ -1,4 +1,3 @@
-import { useState } from "react";
 import CommandPalette from "./CommandPalette";
 import { profile } from "@/data/profile";
 import type { Lang } from "@/data/home";
@@ -20,7 +19,7 @@ export default function Nav({ path, lang = "en" }: { path: string; lang?: Lang }
   return (
     <header className="flex flex-wrap items-center gap-3 border-b border-white/[0.07] pb-4">
       <a href={lang === "ar" ? "/ar/" : "/"} className="group flex items-center gap-2.5">
-        <Avatar />
+        <BrandMark />
         <span className="leading-tight">
           <span className="block text-sm font-semibold text-white/90">
             {profile.name}
@@ -71,31 +70,18 @@ export default function Nav({ path, lang = "en" }: { path: string; lang?: Lang }
   );
 }
 
-/** GitHub's avatar CDN isn't reachable everywhere — fall back to an initial. */
-function Avatar() {
-  const [dead, setDead] = useState(false);
-  const ring =
-    "h-10 w-10 shrink-0 rounded-full ring-1 ring-white/10 transition-shadow duration-200 group-hover:ring-amber-400/40";
-
-  if (dead)
-    return (
-      <span
-        className={`${ring} grid place-items-center bg-amber-400/10 text-sm font-semibold text-amber-300`}
-        aria-hidden="true"
-      >
-        {profile.name.slice(0, 1)}
-      </span>
-    );
-
+/** The "H" brand mark (same geometry as /brand/mark-light.svg). */
+function BrandMark() {
   return (
-    <img
-      src={`https://github.com/${profile.github}.png`}
-      alt=""
-      width={40}
-      height={40}
-      onError={() => setDead(true)}
-      ref={(el) => el?.complete && el.naturalWidth === 0 && setDead(true)}
-      className={ring}
-    />
+    <span
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/[0.04] ring-1 ring-white/10 transition-shadow duration-200 group-hover:ring-amber-400/40"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 154 160" width="19" height="20" focusable="false">
+        <rect x="45" y="63" width="64" height="41" fill="#E4572E" />
+        <rect y="30" width="47" height="130" rx="4" fill="#F5F1EA" />
+        <rect x="107" width="47" height="160" rx="4" fill="#F5F1EA" />
+      </svg>
+    </span>
   );
 }
