@@ -30,8 +30,8 @@ export const home = {
     eg: "e.g.",
     services: [
       { title: "Online stores that sell", body: "WooCommerce or a faster headless storefront: clear categories, product cards people can scan, and a checkout that works on a phone.", examples: ["Shams Stores", "Haret El Saada", "Sokany Store"] },
-      { title: "POS & light ERP", body: "Sales, shifts, inventory, purchasing, and reports across branches — so the owner sees the whole business in one place.", examples: ["Velora", "HAKIMO Production"] },
-      { title: "Operations systems & apps", body: "Replace paper, spreadsheets, and WhatsApp threads with one workspace and a mobile app: orders, tickets, handoffs, roles, and approvals.", examples: ["Masar Valet", "Store OMS", "Rentara"] },
+      { title: "POS & light ERP", body: "Sales, shifts, inventory, purchasing, and reports across branches — so the owner sees the whole business in one place.", examples: ["Wardeya", "Velora", "HAKIMO Production"] },
+      { title: "Operations systems & apps", body: "Replace paper, spreadsheets, and WhatsApp threads with one workspace and a mobile app: orders, tickets, handoffs, roles, and approvals.", examples: ["Masar Valet", "Masar Wash", "Shams Orders"] },
       { title: "Websites for companies & institutions", body: "Bilingual, RTL-first sites that explain what you do and turn visitors into leads through WhatsApp, forms, or email.", examples: ["OIS Machinery", "Cairo Quarantine"] },
     ],
     casesTitle: "Client work",
@@ -76,8 +76,8 @@ export const home = {
     eg: "مثل",
     services: [
       { title: "متجر إلكتروني يبيع", body: "ووكومرس أو واجهة أسرع: تصنيفات واضحة، كروت منتجات سهلة، ودفع مريح من الجوال.", examples: ["Shams Stores", "Haret El Saada", "Sokany Store"] },
-      { title: "نقاط بيع و ERP خفيف", body: "مبيعات، ورديات، مخزون، مشتريات وتقارير لكل الفروع، عشان تشوف شغلك كله في مكان واحد.", examples: ["Velora", "HAKIMO Production"] },
-      { title: "أنظمة تشغيل وتطبيقات", body: "بدل الورق والإكسل ومحادثات الواتساب: مساحة عمل وتطبيق جوال للطلبات والتذاكر والتسليم والصلاحيات والموافقات.", examples: ["Masar Valet", "Store OMS", "Rentara"] },
+      { title: "نقاط بيع و ERP خفيف", body: "مبيعات، ورديات، مخزون، مشتريات وتقارير لكل الفروع، عشان تشوف شغلك كله في مكان واحد.", examples: ["Wardeya", "Velora", "HAKIMO Production"] },
+      { title: "أنظمة تشغيل وتطبيقات", body: "بدل الورق والإكسل ومحادثات الواتساب: مساحة عمل وتطبيق جوال للطلبات والتذاكر والتسليم والصلاحيات والموافقات.", examples: ["Masar Valet", "Masar Wash", "Shams Orders"] },
       { title: "مواقع للشركات والجهات", body: "مواقع بالعربي والإنجليزي توضح وش تقدم، وتحوّل الزائر لعميل عن طريق الواتساب أو النموذج أو الإيميل.", examples: ["OIS Machinery", "Cairo Quarantine"] },
     ],
     casesTitle: "أعمال للعملاء",
@@ -106,7 +106,10 @@ export const home = {
     stickyCta: "ابدأ مشروعك على واتساب",
     stories: {
       "masar-valet": { problem: "فرق الفاليه كانت تتابع السيارات والمواقف والدفع بين الورق والمحادثات، فيضيع التسليم ويختلف المبلغ.", solution: "تذكرة وحدة يتابعها الضيف والفاليه والإدارة: استلام بـ QR وNFC، مناطق ومواقف، صور موقّعة للسيارة، ودفع محمي.", result: "المشغّل يشوف كل سيارة وموقفها وحالتها في شاشة وحدة، والدفعة ما تنحسب مرتين." },
+      wardeya: { problem: "المحلات الصغيرة تدير الكاشير ودفتر المخزون وحضور الموظفين كل واحد لحاله، وصاحب المحل ما يدري وش صار في الدرج وهو بعيد.", solution: "تطبيق واحد على الجوال: الكاشير يسجّل حضوره داخل الفرع، يفتح الدرج، يبيع، ويعدّ النقد عند الإقفال، والمالك يتابع من أي مكان.", result: "كل وردية تنتهي بالمتوقع والمعدود والفرق قدام المالك." },
+      "masar-wash": { problem: "اللي يترك سيارته للغسيل ينتظر دوره، وبعدها يظل يسأل: خلصت؟", solution: "حجز قصير: الخدمة، الوقت، السيارة، والموعد محجوز لين يأكد، وبعدها متابعة مباشرة في التطبيق وعلى شاشة القفل.", result: "العميل يشوف حالة وحدة واضحة: تم الحجز، قيد المتابعة، قيد الغسيل، أو جاهزة." },
       "shams-stores": { problem: "متجر كاميرات وعدسات صعب التسوّق فيه: المشتري لازم يعرف وش يركب على كاميرته قبل ما يشتري.", solution: "تصنيف العدسات حسب الماونت، كروت منتجات أوضح، واجهة جوال، وصفحة دفع رقم الجوال فيها واضح وسهل.", result: "المشتري يوصل للعدسة الصح أسرع، ويكمّل الدفع من جواله بدون تعب." },
+      "shams-orders": { problem: "طلبات المتجر توصل في مكان واحد وفرعين ينفذونها، وفتح لوحة ووردبريس لكل فرع يكشف أكثر من اللازم.", solution: "مكتب طلبات للجوال والكمبيوتر: توزيع على الفروع، تواصل مع العميل، تحديث الحالة وطباعة الفاتورة، وووكومرس يبقى مصدر البيانات الوحيد.", result: "كل فرع يشتغل على قائمته، والإدارة تعرف كل طلب عند مين." },
       "haret-el-saada": { problem: "متجر أجهزة شغّال بكتالوج كبير كان مزدحم، وبعض الأجزاء تطلع برا الشاشة في الجوال.", solution: "اختصارات للتصنيفات، كروت منتجات مرتبة، تنسيق صفحة الدفع، صفحات SEO وإصلاحات الجوال على نفس الثيم.", result: "متجر أنظف وأسهل في التصفح من الجوال، بدون إعادة بناء." },
       velora: { problem: "الكافيهات والمطاعم والمحلات تدير المبيعات والمخزون والورديات في أدوات متفرقة، والمالك ما يشوف الصورة كاملة.", solution: "نظام نقاط بيع و ERP خفيف عربي أولًا: مبيعات، ورديات، مخزون، مشتريات، وصفات، ولاء، محاسبة وتقارير لكل الفروع.", result: "نظام واحد من الكاشير لين تقرير المالك، جاهز لأكثر من فرع." },
       "store-oms": { problem: "الطلبات تتنقل بين ووكومرس والواتساب والمستودع وشركة الشحن، والمرتجعات تضيع.", solution: "مكتب طلبات للتأكيد، التسليم للمستودع، شحنات بوسطة، المرتجعات، الصلاحيات والتحليلات.", result: "الفريق يشتغل على كل طلب من قائمة وحدة بدل ما يدوّر عليه بين التطبيقات." },
