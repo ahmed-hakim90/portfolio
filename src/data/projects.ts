@@ -44,13 +44,48 @@ export const projects: Project[] = [
     stack: ["TanStack Start", "TypeScript", "Supabase", "Cloudflare Workers"],
   },
   {
+    slug: "wardeya",
+    name: "Wardeya",
+    blurb: "Point of sale, cash drawer, and attendance for small shops",
+    description:
+      "Arabic-first product for small shops, on the phone: sales that keep working offline, a cash drawer counted at closing, stock, purchases, customer credit, and staff check-in inside the branch. The owner follows the shop from their own phone.",
+    featured: true,
+    cover: { src: "/work/wardeya/home.jpg", alt: "Wardeya home page showing the cashier screen on a phone" },
+    story: {
+      problem: "Small shops run the till, the stock book, and staff attendance separately, so an owner who is away can't tell what happened in the drawer.",
+      solution: "One phone app: the cashier checks in inside the branch, opens the drawer, sells, and counts the cash at closing, while the owner follows from anywhere.",
+      result: "Every shift closes with the expected cash, the counted cash, and the difference side by side.",
+    },
+    domains: ["commerce", "ops"],
+    role: "Product, design, and engineering",
+    link: "https://team-field-admin.vercel.app/ar",
+    stack: ["Flutter", "Next.js", "Firebase", "TypeScript"],
+  },
+  {
+    slug: "masar-wash",
+    name: "Masar Wash",
+    blurb: "Book a car wash and follow it from the lock screen",
+    description:
+      "Customer app for Masar car wash, Arabic first with English. Scan the location code, pick the service, time, and car, pay online or at the counter, and follow the order live.",
+    featured: true,
+    cover: { src: "/work/masar-wash/booking.jpg", alt: "Masar Wash app: home, service and time, and order tracking screens" },
+    story: {
+      problem: "A guest leaving a car for a wash has to queue, then keep asking whether it is ready.",
+      solution: "A short booking flow by service, time, and car, with the slot held while the guest confirms, then live tracking in the app and on the lock screen.",
+      result: "The guest sees one clear state at any moment: booked, in progress, washing, or ready.",
+    },
+    domains: ["ops"],
+    role: "Product engineering",
+    stack: ["Flutter", "Supabase", "TanStack Start"],
+  },
+  {
     slug: "shams-stores",
     name: "Shams Stores",
     blurb: "Photo and video gear, organized for a real purchase",
     description:
       "Egyptian WooCommerce store for cameras, lenses, and creator gear. Mount-based lens categories, tighter product cards, a mobile shell, and a checkout that keeps the phone field full width.",
     featured: true,
-    cover: { src: "/work/shams-stores/lens-category.jpg", alt: "Shams Stores lens category organized by camera mount" },
+    cover: { src: "/work/shams-stores/lenses-by-mount.jpg", alt: "Shams Stores lens category organized by camera mount" },
     story: {
       problem: "A camera and lens catalog is hard to shop: buyers need to know what fits their camera before they buy.",
       solution: "Lens categories by mount, tighter product cards, a mobile shell, and a checkout where the phone number is easy to type and read.",
@@ -63,6 +98,23 @@ export const projects: Project[] = [
     favicon: "/work/shams-stores/mark.png",
     caseStudy: true,
     stack: ["WordPress", "WooCommerce", "PHP", "CSS"],
+  },
+  {
+    slug: "shams-orders",
+    name: "Shams Orders",
+    blurb: "One order desk for the store and its branches",
+    description:
+      "Arabic installable web app over WooCommerce. Management assigns each order to a branch, and the branch sees only its own orders, contacts the customer, updates the status, and prints the invoice.",
+    featured: true,
+    cover: { src: "/work/shams-orders/orders.jpg", alt: "Shams Orders list with status counts and branch assignment, shown with demo data" },
+    story: {
+      problem: "Online orders arrive in one place, but two branches fulfil them, and giving every branch the WordPress admin exposes more than it needs.",
+      solution: "A separate order desk for phone and desktop: assign to a branch, call or message the customer, update the status, and print the invoice. WooCommerce stays the only source of data.",
+      result: "Each branch works from its own list, and management sees who has every order.",
+    },
+    domains: ["ops", "commerce"],
+    role: "Product engineering",
+    stack: ["Next.js", "TypeScript", "WordPress", "WooCommerce"],
   },
   {
     slug: "haret-el-saada",
@@ -115,7 +167,6 @@ export const projects: Project[] = [
     domains: ["ops", "commerce"],
     company: "Sokany",
     role: "Frontend Engineer",
-    link: "https://workflow-management-ecommerce.vercel.app/",
     stack: ["Next.js", "Firebase", "WooCommerce", "Bosta API"],
   },
   {
@@ -125,6 +176,7 @@ export const projects: Project[] = [
     description:
       "Production storefront for Sokany Elmaghraby. Next.js and the WooCommerce REST API, so the catalog stays in WooCommerce while the shop itself is a faster mobile-first experience.",
     featured: true,
+    cover: { src: "/work/sokany-store/home.jpg", alt: "Sokany Store Arabic home page with offers and best sellers" },
     story: {
       problem: "The brand's WooCommerce shop was slow and not built for Arabic mobile shoppers.",
       solution: "A headless Next.js storefront on the WooCommerce API, RTL and mobile-first, while the catalog stays where the team already manages it.",
@@ -292,7 +344,6 @@ export const projects: Project[] = [
     description: "Arabic RTL personal site and CV, with the public portfolio preview on Vercel.",
     featured: false,
     domains: ["ops"],
-    link: "https://hakimo-cv.vercel.app/",
     stack: ["Next.js", "MDX", "Vercel"],
   },
   {

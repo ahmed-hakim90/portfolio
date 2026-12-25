@@ -63,8 +63,8 @@ export const shamsStores = {
     },
   ],
   screenshot: {
-    src: "/work/shams-stores/lens-category.jpg",
-    width: 1280,
+    src: "/work/shams-stores/lenses-by-mount.jpg",
+    width: 1600,
     height: 900,
     alt: "Live Shams Stores Lenses category, with mount groups such as Canon EF, Canon RF, Sony E, and Mount to Verify",
   },
